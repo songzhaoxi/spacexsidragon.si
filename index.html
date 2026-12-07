@@ -57,13 +57,13 @@
     background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
     background-size:56px 56px;
     -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent)}
-  .hero .in{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:2.4rem;align-items:center;padding:3.4rem 0 3rem}
+  .hero .in{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:2.4rem;align-items:center;padding:4.2rem 0 3.6rem;min-height:calc(100svh - 148px)}
   .hero .domain{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;color:var(--muted);background:rgba(16,22,27,.7)}
   .hero .domain i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
   .hero .en{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.34em;font-size:.82rem;color:var(--accent-ink);margin:1.3rem 0 0}
-  .hero h1{font-size:clamp(3rem,9vw,6.2rem);line-height:1.02;font-weight:900;letter-spacing:.01em;margin:.35rem 0 0}
+  .hero h1{font-size:clamp(3.6rem,10.5vw,7.6rem);line-height:1.0;font-weight:900;letter-spacing:.01em;margin:.35rem 0 0}
   .hero h1 .o{color:var(--accent)}
-  .hero .sub{font-size:clamp(1.02rem,2.4vw,1.24rem);color:var(--muted);max-width:34em;margin:1.1rem 0 0}
+  .hero .sub{font-size:clamp(1.1rem,2.6vw,1.38rem);color:var(--muted);max-width:34em;margin:1.4rem 0 0}
   .hero .sub b{color:#fff}
   .hero-facts{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.5rem}
   .hero-facts span{border:1px solid var(--line-soft);background:rgba(16,22,27,.7);border-radius:999px;padding:.32rem .8rem;font-size:.84rem;color:var(--muted)}
@@ -82,11 +82,11 @@
   .hero-photo figcaption a:hover{text-decoration:underline}
 
   /* ---------- 通用区块 ---------- */
-  section.block{padding:3.4rem 0 .4rem}
-  .sec-head{margin-bottom:1.5rem}
+  section.block{padding:5.8rem 0 .6rem}
+  .sec-head{margin-bottom:2.4rem}
   .sec-head .k{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.22em;color:var(--accent-ink);text-transform:uppercase}
-  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:900;line-height:1.15;margin:.3rem 0 0}
-  .sec-head p{color:var(--muted);max-width:46em;margin:.45rem 0 0;font-size:.98rem}
+  .sec-head h2{font-size:clamp(2.1rem,5.6vw,3.5rem);font-weight:900;line-height:1.12;margin:.45rem 0 0}
+  .sec-head p{color:var(--muted);max-width:46em;margin:.7rem 0 0;font-size:.98rem}
   .sec-head p b{color:#fff}
 
   /* ---------- 照片墙 ---------- */
@@ -120,6 +120,16 @@
   .tl-body p{margin:0;color:var(--muted);font-size:.96rem}
   .tl-body p b{color:var(--ink)}
   .tl-tag{display:inline-block;margin-top:.5rem;font-size:.76rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.14rem .6rem;color:var(--accent-ink)}
+
+  /* ---------- 最新动态：日期 + 标题 + 摘要卡片流 ---------- */
+  #news .timeline{display:flex;flex-direction:column;gap:1rem;margin-top:0}
+  #news .tl-item{display:block;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.8rem 1.9rem}
+  #news .tl-item:last-child{padding-bottom:1.8rem}
+  #news .tl-rail{display:none}
+  #news .tl-year{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:1.05rem;letter-spacing:.05em;color:var(--accent-ink);text-align:left;padding:0;display:flex;align-items:center;gap:.7rem}
+  #news .tl-year small{display:inline-block;margin-top:0;font-family:"Noto Sans SC",sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.08em;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:.14rem .6rem}
+  #news .tl-body{padding-left:0;max-width:54em;margin-top:.6rem}
+  #news .tl-body h3{font-size:clamp(1.28rem,2.6vw,1.6rem);margin:0 0 .35rem}
 
   /* ---------- 五大事业 ---------- */
   .ventures{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -252,8 +262,8 @@
 <main class="wrap">
 
   <!-- ===== 照片墙 ===== -->
-  <section class="block" style="padding-top:2.6rem;padding-bottom:2.6rem">
-    <div style="font-weight:900;font-size:clamp(34px,8vw,100px);line-height:.98;letter-spacing:-.01em">SPACE<span style="color:var(--accent)">XSI</span>DRAGON</div>
+  <section class="block" style="padding-top:3.6rem;padding-bottom:3.6rem">
+    <div style="font-weight:900;font-size:clamp(44px,9.8vw,140px);line-height:.96;letter-spacing:-.01em">SPACE<span style="color:var(--accent)">XSI</span>DRAGON</div>
     <p style="margin:14px 0 0;color:var(--muted);letter-spacing:.26em;font-size:.8rem;line-height:2">THE MAN · THE ROCKETS · THE DRAGON · THE SUPER INTELLIGENCE</p>
   </section>
   <section class="block" id="photos">
