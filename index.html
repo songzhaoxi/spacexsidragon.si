@@ -692,6 +692,9 @@
       .owner-media img,.owner-media video{width:100%;border-radius:12px;display:block}
       .owner-media video{grid-column:1/-1;max-height:420px;background:#000}
       .owner-media img{aspect-ratio:1;object-fit:cover}
+      .owner-actions{margin-top:.9rem}
+      .owner-cmt{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:600;border:1px solid var(--line-soft);border-radius:999px;padding:.42rem .9rem}
+      .owner-cmt:hover{color:var(--accent-ink);border-color:var(--accent)}
     </style>
     <div class="owner-list" id="owner-list"></div>
     <p style="margin-top:1.6rem"><a class="btn ghost" href="./community.html">去社区发布 →</a></p>
@@ -703,11 +706,12 @@
     if(!sec || !list) return;
     var SB_URL = "https://ayriahgjhqxtmberyxxu.supabase.co";
     var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5cmlhaGdqaHF4dG1iZXJ5eHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjEyMDIsImV4cCI6MjExMjE5NzIwMn0.eK-zRn4_LndG-IGlEpgmdwr8gGat-G71CSDypifTa5w";
-    var q = "/rest/v1/posts?select=content,media_urls,media_type,created_at,profiles!posts_user_id_fkey!inner(nickname,username,avatar_url,is_official)&profiles.is_official=eq.true&order=created_at.desc&limit=6";
+    var q = "/rest/v1/posts?select=id,content,media_urls,media_type,created_at,profiles!posts_user_id_fkey!inner(nickname,username,avatar_url,is_official)&profiles.is_official=eq.true&order=created_at.desc&limit=6";
     fetch(SB_URL + q, { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY } })
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(rows){
         if(!rows || !rows.length) return;
+        var cmtLinks = {};
         rows.forEach(function(p){
           var card = document.createElement('article'); card.className = 'owner-card';
           var head = document.createElement('div'); head.className = 'owner-head';
@@ -742,7 +746,21 @@
             }
             card.appendChild(media);
           }
+          var acts = document.createElement('div'); acts.className = 'owner-actions';
+          var cmt = document.createElement('a'); cmt.className = 'owner-cmt';
+          cmt.href = './community.html?post=' + p.id;
+          cmt.textContent = '💬 评论';
+          acts.appendChild(cmt); card.appendChild(acts);
+          cmtLinks[p.id] = cmt;
           list.appendChild(card);
+        });
+        rows.forEach(function(p){
+          fetch(SB_URL + "/rest/v1/comments?post_id=eq." + p.id, { method: "HEAD", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, Prefer: "count=exact" } })
+            .then(function(r){
+              var mm = (r.headers.get("content-range") || "").match(/\/(\d+)\s*$/);
+              if(mm && cmtLinks[p.id]) cmtLinks[p.id].textContent = '💬 评论（' + mm[1] + '）';
+            })
+            .catch(function(){ /* keep the plain comment link */ });
         });
         sec.style.display = '';
       })

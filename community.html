@@ -880,8 +880,21 @@ sb.auth.onAuthStateChange((event) => {
 });
 (async function init(){
   await refreshMe();
+  const qp = new URLSearchParams(location.search).get("post");
   const m = location.hash.match(/^#post-(\d+)$/);
-  if (m){ viewPostId = +m[1]; currentView = "post"; document.querySelectorAll("#sideNav a[data-view]").forEach(a => a.classList.remove("active")); $("#feedTabs").style.display = "none"; renderComposer(); loadFeed(); }
+  if (qp && /^\d+$/.test(qp)){
+    const pid = +qp;
+    const { data: found } = await sb.from("posts").select("id").eq("id", pid).maybeSingle();
+    if (found){
+      viewPostId = pid; currentView = "post";
+      document.querySelectorAll("#sideNav a[data-view]").forEach(a => a.classList.remove("active"));
+      $("#feedTabs").style.display = "none"; renderComposer();
+      await loadFeed();
+      const el = $("#post-" + pid);
+      if (el){ await toggleComments(pid); el.scrollIntoView({ block: "start" }); }
+    } else loadFeed();
+  }
+  else if (m){ viewPostId = +m[1]; currentView = "post"; document.querySelectorAll("#sideNav a[data-view]").forEach(a => a.classList.remove("active")); $("#feedTabs").style.display = "none"; renderComposer(); loadFeed(); }
   else loadFeed();
   loadSide();
 })();
