@@ -225,6 +225,8 @@
       <a href="#timeline">事迹时间线</a>
       <a href="#ventures">五大事业</a>
       <a href="#news">最新动态</a>
+      <a href="#videos">官方视频</a>
+      <a href="#owner">站长发布</a>
       <a href="./community.html">粉丝社区</a>
       <a href="#about">本站说明</a>
     </nav>
@@ -631,6 +633,122 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== 官方视频 ===== -->
+  <section class="block" id="videos">
+    <div class="sec-head">
+      <div class="k">Official Videos</div>
+      <h2>官方视频 · 发射现场</h2>
+      <p>以下视频来自 SpaceX 官方 YouTube 频道，通过官方播放器嵌入本站，可直接在本页播放；视频版权归 SpaceX 所有，本站不下载、不保存、也不转载视频文件。</p>
+    </div>
+    <style>
+      .vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+      @media(max-width:760px){.vid-grid{grid-template-columns:1fr}}
+      .vid-card{margin:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+      .vid-frame{position:relative;aspect-ratio:16/9;background:#000}
+      .vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+      .vid-card figcaption{padding:1rem 1.1rem 1.1rem}
+      .vid-card figcaption .mono{display:block;color:var(--accent-ink);font-size:.78rem;letter-spacing:.06em}
+      .vid-card figcaption b{display:block;margin-top:.25rem;font-size:1.02rem;font-weight:900}
+      .vid-card figcaption span{display:block;margin-top:.3rem;color:var(--muted);font-size:.9rem;line-height:1.6}
+    </style>
+    <div class="vid-grid">
+      <figure class="vid-card">
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/rcd_SQZDlnk" title="星舰第十次试飞 · SpaceX 官方视频" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><span class="mono">2025.08.26</span><b>星舰第十次试飞</b><span>星舰完成第十次综合试飞：首次在太空中放出模拟星链卫星，助推器溅落墨西哥湾、飞船受控溅落印度洋。</span></figcaption>
+      </figure>
+      <figure class="vid-card">
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/hI9HQfCAw64" title="星舰第五次试飞 · SpaceX 官方视频" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><span class="mono">2024.10.13</span><b>星舰第五次试飞 · 发射塔首次「夹住」助推器</b><span>超重型助推器返回发射场，被发射塔的机械臂稳稳夹住回收——人类第一次实现这种回收方式。</span></figcaption>
+      </figure>
+      <figure class="vid-card">
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/MaJmUUtr2SI" title="北极星黎明任务 · SpaceX 官方视频" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><span class="mono">2024.09.10</span><b>「北极星黎明」· 龙飞船平民乘组</b><span>龙飞船载四名平民乘组升空，飞到距地约 1400 公里的高轨道，并完成人类首次商业太空行走。</span></figcaption>
+      </figure>
+      <figure class="vid-card">
+        <div class="vid-frame"><iframe src="https://www.youtube.com/embed/mq2hymWPN1I" title="猎鹰1号第四次飞行 · SpaceX 官方视频" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <figcaption><span class="mono">2008.09.28</span><b>猎鹰 1 号第四次飞行 · 救命的一发</b><span>前三次发射接连失败后，猎鹰 1 号终于成功入轨——这一发让濒临资金断裂的 SpaceX 活了下来。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 站长发布 ===== -->
+  <section class="block" id="owner" style="display:none">
+    <div class="sec-head">
+      <div class="k">From the Owner</div>
+      <h2>站长发布</h2>
+      <p>站长与本站官方账号在粉丝社区发布的最新图文、视频，会同步显示在这里。</p>
+    </div>
+    <style>
+      .owner-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+      @media(max-width:760px){.owner-list{grid-template-columns:1fr}}
+      .owner-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.25rem}
+      .owner-head{display:flex;align-items:center;gap:.75rem}
+      .owner-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+      .owner-meta b{display:block;font-size:.98rem;line-height:1.3}
+      .owner-meta small{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.06em}
+      .owner-text{margin:.75rem 0 0;color:#dfe7ec;font-size:.95rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+      .owner-media{margin-top:.9rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+      .owner-media img,.owner-media video{width:100%;border-radius:12px;display:block}
+      .owner-media video{grid-column:1/-1;max-height:420px;background:#000}
+      .owner-media img{aspect-ratio:1;object-fit:cover}
+    </style>
+    <div class="owner-list" id="owner-list"></div>
+    <p style="margin-top:1.6rem"><a class="btn ghost" href="./community.html">去社区发布 →</a></p>
+  </section>
+  <script>
+  (function(){
+    var sec = document.getElementById('owner');
+    var list = document.getElementById('owner-list');
+    if(!sec || !list) return;
+    var SB_URL = "https://ayriahgjhqxtmberyxxu.supabase.co";
+    var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5cmlhaGdqaHF4dG1iZXJ5eHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjEyMDIsImV4cCI6MjExMjE5NzIwMn0.eK-zRn4_LndG-IGlEpgmdwr8gGat-G71CSDypifTa5w";
+    var q = "/rest/v1/posts?select=content,media_urls,media_type,created_at,profiles!posts_user_id_fkey!inner(nickname,username,avatar_url,is_official)&profiles.is_official=eq.true&order=created_at.desc&limit=6";
+    fetch(SB_URL + q, { headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY } })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(rows){
+        if(!rows || !rows.length) return;
+        rows.forEach(function(p){
+          var card = document.createElement('article'); card.className = 'owner-card';
+          var head = document.createElement('div'); head.className = 'owner-head';
+          if(p.profiles && p.profiles.avatar_url){
+            var av = document.createElement('img'); av.className = 'owner-avatar';
+            av.src = p.profiles.avatar_url; av.alt = ''; av.loading = 'lazy'; head.appendChild(av);
+          }
+          var meta = document.createElement('div'); meta.className = 'owner-meta';
+          var nick = document.createElement('b');
+          nick.textContent = (p.profiles && p.profiles.nickname) || '站长';
+          meta.appendChild(nick);
+          var d = new Date(p.created_at);
+          var date = document.createElement('small');
+          date.textContent = d.getFullYear() + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + String(d.getDate()).padStart(2,'0');
+          meta.appendChild(date);
+          head.appendChild(meta); card.appendChild(head);
+          if(p.content){
+            var txt = document.createElement('p'); txt.className = 'owner-text';
+            txt.textContent = p.content; card.appendChild(txt);
+          }
+          if(p.media_urls && p.media_urls.length){
+            var media = document.createElement('div'); media.className = 'owner-media';
+            if(p.media_type === 'video'){
+              var v = document.createElement('video');
+              v.src = p.media_urls[0]; v.controls = true; v.preload = 'metadata'; v.playsInline = true;
+              media.appendChild(v);
+            } else {
+              p.media_urls.slice(0,4).forEach(function(u){
+                var im = document.createElement('img'); im.src = u; im.alt = ''; im.loading = 'lazy';
+                media.appendChild(im);
+              });
+            }
+            card.appendChild(media);
+          }
+          list.appendChild(card);
+        });
+        sec.style.display = '';
+      })
+      .catch(function(){ /* keep section hidden on any failure */ });
+  })();
+  </script>
 
   <!-- ===== 双卡片 ===== -->
   <section class="block" id="about">
