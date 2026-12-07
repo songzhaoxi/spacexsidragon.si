@@ -34,7 +34,7 @@
   .avatar{border-radius:50%;object-fit:cover;background:#222a38;flex:none}
   .layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr) 320px;gap:18px;padding:18px 16px 60px}
   @media (max-width:1020px){.layout{grid-template-columns:200px minmax(0,1fr)}.side{display:none}}
-  @media (max-width:680px){.layout{grid-template-columns:minmax(0,1fr)}.sidenav{display:none}.searchbox{display:none}}
+  @media (max-width:680px){.layout{grid-template-columns:minmax(0,1fr)}.searchbox{display:none}.layout .sidenav{position:static;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:8px}.layout .sidenav a,.layout .sidenav button{flex:none;white-space:nowrap;background:var(--panel2);border:1px solid var(--line)}.layout .sidenav .foot-note{display:none}}
 
   /* ---------- nav ---------- */
   .sidenav{position:sticky;top:70px;align-self:start;display:flex;flex-direction:column;gap:4px}
