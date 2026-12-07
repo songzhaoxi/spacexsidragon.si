@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>马斯克 · 人物与事业 — 埃隆·马斯克非官方粉丝追踪站 | spacexsidragon.si</title>
+<meta name="description" content="非官方粉丝追踪站，与 SpaceX、Tesla、Neuralink 等公司无关。埃隆·马斯克的照片墙、事迹时间线与五大事业：火箭、载人飞船、超级智能、脑接口、电动车与能源。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#07090b; --bg2:#0b0f12; --panel:#10161b; --panel2:#151e26;
+    --line:#26313c; --line-soft:#1a242e;
+    --ink:#f2f5f7; --muted:#a7b4be; --faint:#6f818f;
+    --accent:#ff5a1f; --accent-ink:#ffb59a;
+    --teal:#3ee6c4; --amber:#ffc233;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  img{max-width:100%}
+
+  /* ---------- 顶部声明条 ---------- */
+  .fanbar{background:#180c06;border-bottom:1px solid #4a2412;color:#ffd9c7;font-size:.88rem}
+  .fanbar .in{max-width:1180px;margin:0 auto;padding:.55rem 1.1rem;display:flex;gap:.6rem;align-items:flex-start}
+  .fanbar b{color:#fff}
+  .fanbar .dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:.45rem}
+  .fanbar p{margin:0}
+
+  /* ---------- 页眉导航 ---------- */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(7,9,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+  .nav{max-width:1180px;margin:0 auto;padding:.6rem 1.1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;line-height:1.15;margin-right:auto}
+  .brand .b1{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+  .brand .b1 em{font-style:normal;color:var(--accent)}
+  .brand .b2{font-size:.72rem;color:var(--faint);letter-spacing:.14em}
+  nav.links{display:flex;gap:.25rem;flex-wrap:wrap}
+  nav.links a{text-decoration:none;font-size:.9rem;font-weight:700;color:var(--muted);padding:.5rem .7rem;border-radius:999px;min-height:2.5rem;display:inline-flex;align-items:center}
+  nav.links a:hover{color:#fff;background:var(--panel2)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.1rem}
+
+  /* ---------- 首屏 ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft);
+    background:
+      radial-gradient(760px 420px at 88% -80px, rgba(255,90,31,.15), transparent 60%),
+      radial-gradient(620px 360px at 4% 112%, rgba(62,230,196,.08), transparent 60%),
+      linear-gradient(180deg,#0a0e11,#07090b)}
+  .hero-grid-bg{position:absolute;inset:0;opacity:.32;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent)}
+  .hero .in{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:2.4rem;align-items:center;padding:3.4rem 0 3rem}
+  .hero .domain{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.8rem;color:var(--muted);background:rgba(16,22,27,.7)}
+  .hero .domain i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+  .hero .en{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.34em;font-size:.82rem;color:var(--accent-ink);margin:1.3rem 0 0}
+  .hero h1{font-size:clamp(3rem,9vw,6.2rem);line-height:1.02;font-weight:900;letter-spacing:.01em;margin:.35rem 0 0}
+  .hero h1 .o{color:var(--accent)}
+  .hero .sub{font-size:clamp(1.02rem,2.4vw,1.24rem);color:var(--muted);max-width:34em;margin:1.1rem 0 0}
+  .hero .sub b{color:#fff}
+  .hero-facts{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.5rem}
+  .hero-facts span{border:1px solid var(--line-soft);background:rgba(16,22,27,.7);border-radius:999px;padding:.32rem .8rem;font-size:.84rem;color:var(--muted)}
+  .hero-facts span b{color:var(--ink)}
+  .hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;font-weight:800;border-radius:12px;padding:.7rem 1.15rem;min-height:3rem;font-size:.98rem;border:1px solid var(--line)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#160802}
+  .btn.primary:hover{background:#ff6c36}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{border-color:var(--faint)}
+  .hero-photo{margin:0}
+  .hero-photo .frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .hero-photo img{display:block;width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:top center}
+  .hero-photo figcaption{font-size:.78rem;color:var(--faint);padding:.55rem .2rem 0;line-height:1.55}
+  .hero-photo figcaption a{color:var(--accent-ink);text-decoration:none}
+  .hero-photo figcaption a:hover{text-decoration:underline}
+
+  /* ---------- 通用区块 ---------- */
+  section.block{padding:3.4rem 0 .4rem}
+  .sec-head{margin-bottom:1.5rem}
+  .sec-head .k{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.22em;color:var(--accent-ink);text-transform:uppercase}
+  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:900;line-height:1.15;margin:.3rem 0 0}
+  .sec-head p{color:var(--muted);max-width:46em;margin:.45rem 0 0;font-size:.98rem}
+  .sec-head p b{color:#fff}
+
+  /* ---------- 照片墙 ---------- */
+  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .wall figure{margin:0;background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .wall figure.wide{grid-column:span 2}
+  .wall img{display:block;width:100%;object-fit:cover}
+  .wall .ph-tall{aspect-ratio:3/3.15;object-position:top center}
+  .wall .ph-wide{aspect-ratio:16/8.8}
+  .wall figcaption{padding:.85rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem;margin-top:auto}
+  .wall .scene{font-weight:800;font-size:.98rem;line-height:1.45}
+  .wall .credit{font-size:.8rem;color:var(--faint);line-height:1.6}
+  .wall .credit a{color:var(--accent-ink);text-decoration:none;font-weight:700}
+  .wall .credit a:hover{text-decoration:underline}
+  .wall-note{margin-top:1rem;font-size:.86rem;color:var(--faint)}
+  .wall-note b{color:var(--muted)}
+
+  /* ---------- 时间线 ---------- */
+  .timeline{position:relative;margin-top:.4rem;padding-left:0}
+  .tl-item{position:relative;display:grid;grid-template-columns:110px 28px 1fr;gap:0 0;padding:0 0 1.9rem}
+  .tl-item:last-child{padding-bottom:.2rem}
+  .tl-year{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.7rem;line-height:1.1;color:#fff;text-align:right;padding-right:1.1rem;padding-top:.1rem}
+  .tl-year small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.68rem;letter-spacing:.14em;color:var(--faint);margin-top:.3rem}
+  .tl-rail{position:relative;display:flex;justify-content:center}
+  .tl-rail::before{content:"";position:absolute;top:14px;bottom:-8px;width:2px;background:var(--line-soft)}
+  .tl-item:last-child .tl-rail::before{display:none}
+  .tl-dot{position:relative;z-index:1;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);margin-top:.45rem}
+  .tl-item.hot .tl-dot{border-color:var(--teal);box-shadow:0 0 0 5px rgba(62,230,196,.14)}
+  .tl-body{padding-left:1.2rem;max-width:44em}
+  .tl-body h3{margin:.05rem 0 .3rem;font-size:1.14rem;font-weight:900;line-height:1.35}
+  .tl-body p{margin:0;color:var(--muted);font-size:.96rem}
+  .tl-body p b{color:var(--ink)}
+  .tl-tag{display:inline-block;margin-top:.5rem;font-size:.76rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.14rem .6rem;color:var(--accent-ink)}
+
+  /* ---------- 五大事业 ---------- */
+  .ventures{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .venture{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:1.5rem;position:relative;overflow:hidden}
+  .venture.full{grid-column:1 / -1}
+  .venture .v-top{display:flex;gap:1rem;align-items:flex-start}
+  .venture .v-num{font-family:"Archivo",sans-serif;font-weight:900;font-size:2.3rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--faint)}
+  .venture .v-icon{flex:none;width:52px;height:52px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;margin-left:auto}
+  .venture h3{margin:0;font-size:1.42rem;font-weight:900;line-height:1.25}
+  .venture h3 .en{font-family:"Archivo",sans-serif;letter-spacing:.01em}
+  .venture .v-sub{font-size:.84rem;color:var(--teal);font-weight:700;margin-top:.25rem}
+  .venture p{color:var(--muted);margin:.7rem 0 0;font-size:.97rem;max-width:46em}
+  .venture p b{color:var(--ink)}
+  .venture ul{margin:.8rem 0 0;padding-left:1.15em;color:var(--muted);font-size:.94rem}
+  .venture ul li{margin:.3rem 0}
+  .venture ul li b{color:var(--ink)}
+  .venture .v-link{margin-top:1.1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  .venture .v-link a{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-weight:800;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:.55rem .95rem;min-height:2.75rem}
+  .venture .v-link a:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .venture .v-link .hint{font-size:.8rem;color:var(--faint)}
+
+  /* ---------- 双卡片 ---------- */
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .big-card{border-radius:var(--radius);padding:1.6rem;border:1px solid var(--line-soft);background:var(--panel)}
+  .big-card.style-a{background:linear-gradient(165deg,#12202b,#0d1419 58%)}
+  .big-card.style-b{background:linear-gradient(165deg,#1d1410,#100d0a 58%)}
+  .big-card .k{font-family:"JetBrains Mono",monospace;font-size:.74rem;letter-spacing:.2em;color:var(--accent-ink)}
+  .big-card h3{font-size:1.5rem;font-weight:900;margin:.4rem 0 .3rem}
+  .big-card p{color:var(--muted);margin:.35rem 0;font-size:.96rem}
+  .big-card p b{color:var(--ink)}
+  .big-card ul{margin:.7rem 0 0;padding-left:1.15em;color:var(--muted);font-size:.95rem}
+  .big-card ul li{margin:.45rem 0}
+  .big-card ul li b{color:var(--ink)}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:3.8rem;border-top:1px solid var(--line);background:#05070a}
+  .foot-in{max-width:1180px;margin:0 auto;padding:2.2rem 1.1rem 2.6rem}
+  .foot-disclaimer{border:1px solid #4a2412;background:#150b06;border-radius:14px;padding:1.15rem 1.25rem;color:#ffd9c7;font-size:.96rem}
+  .foot-disclaimer b{color:#fff}
+  .foot-disclaimer p{margin:.35rem 0 0}
+  .foot-grid{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.7rem}
+  .foot-grid .col{min-width:200px;flex:1}
+  .foot-grid h4{margin:0 0 .5rem;font-size:.85rem;letter-spacing:.12em;color:var(--faint)}
+  .foot-grid a{display:block;color:var(--muted);text-decoration:none;padding:.28rem 0;font-size:.94rem;min-height:2rem}
+  .foot-grid a:hover{color:#fff}
+  .foot-grid p{color:var(--muted);font-size:.94rem;margin:0}
+  .foot-base{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--line-soft);display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between;color:var(--faint);font-size:.84rem}
+
+  @media (max-width:900px){
+    .hero .in{grid-template-columns:1fr;gap:1.6rem}
+    .hero-photo{max-width:420px}
+    .wall{grid-template-columns:1fr 1fr}
+    .wall figure.wide{grid-column:span 2}
+    .ventures{grid-template-columns:1fr}
+    .dual{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .wall{grid-template-columns:1fr}
+    .wall figure.wide{grid-column:span 1}
+    .wall .ph-wide{aspect-ratio:16/10}
+    .tl-item{grid-template-columns:1fr;padding-left:2rem;padding-bottom:1.7rem}
+    .tl-year{text-align:left;padding-right:0;font-size:1.45rem}
+    .tl-year small{display:inline;margin-left:.5rem}
+    .tl-rail{position:absolute;left:6px;top:0;bottom:0}
+    .tl-dot{margin-top:.4rem}
+    .tl-body{padding-left:0;padding-top:.35rem}
+    .hero .in{padding:2.4rem 0 2.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部声明 ===== -->
+<div class="fanbar" role="note">
+  <div class="in">
+    <span class="dot" aria-hidden="true"></span>
+    <p><b>非官方粉丝追踪站，与 SpaceX、Tesla、Neuralink 等公司无关。</b>本站由粉丝自发维护，内容为公开资料的自撰中文摘要，不代表任何公司立场；事实细节与最新动态以各公司官方公布为准。</p>
+  </div>
+</div>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <span class="b1">马斯克 <em>· 人物与事业</em></span>
+      <span class="b2 mono">SPACEXSIDRAGON.SI · UNOFFICIAL FAN SITE</span>
+    </div>
+    <nav class="links" aria-label="页面导航">
+      <a href="#photos">照片墙</a>
+      <a href="#timeline">事迹时间线</a>
+      <a href="#ventures">五大事业</a>
+      <a href="#about">本站说明</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<div class="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="wrap in">
+    <div>
+      <span class="domain mono"><i></i> spacexsidragon.si — 人物与事业站</span>
+      <p class="en">ELON MUSK</p>
+      <h1>埃隆·<span class="o">马斯克</span></h1>
+      <p class="sub">一个连续创业者：从<b>在线支付</b>起步，把钱和精力接连押在<b>可回收火箭、载人飞船、电动车、脑机接口</b>上，最近又一头扎进<b>超级智能</b>。这页不追八卦，只按时间线把他做成的事一件件摆出来。</p>
+      <div class="hero-facts">
+        <span>1971 年生于 <b>南非比勒陀利亚</b></span>
+        <span>创办 / 主导 <b>6+ 家公司</b></span>
+        <span>主线：<b>火箭 · 飞船 · 电车 · 脑接口 · AI</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#timeline">看事迹时间线 ↓</a>
+        <a class="btn ghost" href="#ventures">五大事业</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <div class="frame">
+        <img src="assets/musk-royal-society.jpg" alt="埃隆·马斯克肖像照，2018 年于英国皇家学会拍摄" width="1337" height="1771" />
+      </div>
+      <figcaption>2018 年，马斯克当选英国皇家学会院士时拍摄的肖像。摄影：Debbie Rowe / The Royal Society，授权 CC BY-SA 3.0，<a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_Royal_Society_(crop2).jpg" target="_blank" rel="noopener">来源：Wikimedia Commons</a></figcaption>
+    </figure>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== 照片墙 ===== -->
+  <section class="block" id="photos">
+    <div class="sec-head">
+      <div class="k">Photo Wall · Open License Only</div>
+      <h2>照片墙</h2>
+      <p>本站只使用<b>可验证开放授权</b>的照片（Wikimedia Commons 收录），每张都标明拍摄者、授权类型与来源页。授权允许转载，但请同样注明出处。</p>
+    </div>
+    <div class="wall">
+      <figure class="wide">
+        <img class="ph-wide" src="assets/musk-obama-2010.jpg" alt="2010 年马斯克陪同奥巴马参观 SpaceX 设施" width="2487" height="1336" loading="lazy" />
+        <figcaption>
+          <span class="scene">2010 · 陪同美国总统奥巴马参观 SpaceX 的火箭处理设施</span>
+          <span class="credit">摄影：Bill Ingalls / NASA · 授权：公有领域（Public Domain）· <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_gives_tour_for_President_Barack_Obama.jpg" target="_blank" rel="noopener">来源页</a></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img class="ph-tall" src="assets/musk-tesla-2015.jpg" alt="2015 年马斯克在 Tesla 股东年会上" width="1011" height="1484" loading="lazy" />
+        <figcaption>
+          <span class="scene">2015 · 在 Tesla 年度股东大会上</span>
+          <span class="credit">摄影：Steve Jurvetson · 授权：CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_2015.jpg" target="_blank" rel="noopener">来源页</a></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img class="ph-tall" src="assets/musk-crs8-2016.jpg" alt="2016 年马斯克在 CRS-8 发射后记者会上" width="1259" height="1678" loading="lazy" />
+        <figcaption>
+          <span class="scene">2016 · CRS-8 发射后的 NASA 记者会——这次任务中，猎鹰 9 号一级火箭首次在海上无人船上回收成功</span>
+          <span class="credit">摄影：Kim Shiflett / NASA · 授权：公有领域（Public Domain）· <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_at_the_SpaceX_CRS-8_post-launch_press_conference_(25711174644)_(cropped).jpg" target="_blank" rel="noopener">来源页</a></span>
+        </figcaption>
+      </figure>
+      <figure class="wide">
+        <img class="ph-wide" src="assets/musk-f9r-2014.jpg" alt="2014 年马斯克查看 F9R 试验火箭的残骸" width="2892" height="1501" loading="lazy" />
+        <figcaption>
+          <span class="scene">2014 · 在得州试验场查看 F9R 可回收试验箭的残骸——回收之路就是这样一次次炸出来的</span>
+          <span class="credit">摄影：Steve Jurvetson · 授权：CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_overlooking_the_remains_of_F9R_(36411051713).jpg" target="_blank" rel="noopener">来源页</a></span>
+        </figcaption>
+      </figure>
+      <figure class="wide">
+        <img class="ph-wide" src="assets/musk-ted-2017.jpg" alt="2017 年马斯克在 TED 大会上接受克里斯·安德森访谈" width="1800" height="1520" loading="lazy" style="object-position:center 30%" />
+        <figcaption>
+          <span class="scene">2017 · 在 TED 大会接受主持人克里斯·安德森访谈，聊火星、隧道与 AI</span>
+          <span class="credit">摄影：Steve Jurvetson · 授权：CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_and_Chris_Anderson_at_TED_2017_(33486317634).jpg" target="_blank" rel="noopener">来源页</a></span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img class="ph-tall" src="assets/musk-usafa-2022.jpg" alt="2022 年马斯克在美国空军学院演讲" width="907" height="1197" loading="lazy" />
+        <figcaption>
+          <span class="scene">2022 · 在美国空军学院（USAFA）发表演讲</span>
+          <span class="credit">摄影：Trevor Cokley / 美国空军 · 授权：公有领域（Public Domain）· <a href="https://commons.wikimedia.org/wiki/File:Elon_Musk_Colorado_2022_(cropped2).jpg" target="_blank" rel="noopener">来源页</a></span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="wall-note"><b>选图原则：</b>只收授权可查证的照片并逐张标注；查不到授权出处的图片一律不用，哪怕画面再好。</p>
+  </section>
+
+  <!-- ===== 事迹时间线 ===== -->
+  <section class="block" id="timeline">
+    <div class="sec-head">
+      <div class="k">Timeline · 1995 — 2026</div>
+      <h2>事迹时间线</h2>
+      <p>三十年，五条战线。下面每个节点都是一句自撰摘要，想看细节可以顺着五大事业模块里的官方链接去查。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1995<small>ZIP2</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>第一家公司：Zip2</h3>
+          <p>和弟弟 Kimbal 一起创办 Zip2，给报纸行业做带地图的在线企业名录；1999 年公司被康柏收购，他拿到了人生第一笔大钱。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1999<small>X.COM</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>X.com 与 PayPal：卖出一个支付帝国</h3>
+          <p>创办在线银行 X.com，后来与对手 Confinity 合并、更名 PayPal；2002 年 eBay 以约 15 亿美元收购 PayPal，他由此攒下进军航天和电动车的本钱。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2002<small>SPACEX</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>创立 SpaceX</h3>
+          <p>发现买现成火箭贵得离谱，他干脆自己造：SpaceX 成立，目标是把发射成本降到原来的零头，最终让人类成为跨行星物种。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2004<small>TESLA</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>加入并主导 Tesla</h3>
+          <p>作为早期投资人加入 Tesla 并出任董事长，2008 年起担任 CEO，从 Roadster 到 Model 3，他把电动车从富人玩具一步步推成大众消费品。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2008<small>生死之年</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>猎鹰 1 号第四次发射：绝处逢生</h3>
+          <p>前三次发射全部失败、钱快烧光时，猎鹰 1 号第四次终于入轨；同年圣诞节前，SpaceX 拿到 NASA 价值 16 亿美元的空间站补给合同，公司活了下来。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2012<small>DRAGON</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>龙飞船首次对接国际空间站</h3>
+          <p>货运版龙飞船与国际空间站成功对接——这是商业公司第一次把自己的飞船送到空间站，航天运输从此多了一个新玩家。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2015<small>回收元年</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>猎鹰 9 号一级火箭首次成功回收</h3>
+          <p>发射完成后，一级火箭从天上自己飞回来、稳稳落在地面。火箭从「一次性用品」开始变成像飞机一样可以反复使用的运载工具。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020<small>载人首飞</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>载人龙飞船首次载人飞行</h3>
+          <p>Demo-2 任务把两名 NASA 宇航员送往国际空间站：这是商业飞船第一次载人入轨，美国本土载人发射也在时隔九年后重启。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2023<small>星舰 · xAI</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>星舰首飞，创立 xAI</h3>
+          <p>人类史上最大的火箭星舰完成首次综合试飞；同年他创立人工智能公司 xAI，推出 Grok 系列模型，正式加入 AI 竞赛。</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024<small>NEURALINK</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>Neuralink 首位人类植入者</h3>
+          <p>因潜水事故瘫痪的 Noland Arbaugh 成为首位植入者，术后能用意念移动光标、下国际象棋、打游戏——脑机接口从动物实验走进了人体。</p>
+        </div>
+      </div>
+      <div class="tl-item hot">
+        <div class="tl-year">2026<small>最新进展</small></div>
+        <div class="tl-rail"><span class="tl-dot"></span></div>
+        <div class="tl-body">
+          <h3>五条战线同时推进</h3>
+          <p>xAI 并入 SpaceX 并更名 <b>SpaceXSI</b>，航天与 AI 合成一家；星舰 V3 完成试飞，发射塔首次回收上面级；Neuralink 临床参与者超过 30 人，脑机接口进入规模化验证阶段。</p>
+          <span class="tl-tag">持续追踪中</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 五大事业 ===== -->
+  <section class="block" id="ventures">
+    <div class="sec-head">
+      <div class="k">Ventures · Five Fronts</div>
+      <h2>五大事业模块</h2>
+      <p>火箭、飞船、智能、脑接口、电车——看起来毫不相干，他的做法是让它们互相供血：火箭挣的钱养 AI 的算力，AI 又反过来帮火箭和汽车变聪明。下面逐块说清每块在做什么。</p>
+    </div>
+    <div class="ventures">
+
+      <article class="venture full">
+        <div class="v-top">
+          <div class="v-num">01</div>
+          <div>
+            <h3>火箭 · <span class="en">SpaceX</span></h3>
+            <div class="v-sub">猎鹰系列 + 星舰 · 把发射做成「航班」</div>
+          </div>
+          <div class="v-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff5a1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.8 2 4.5 5.6 4.5 9.5l-4.5 5-4.5-5c0-3.9 1.7-7.5 4.5-9.5z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12.5 4 17l3.5-.5M16.5 12.5 20 17l-3.5-.5M10.5 20c.4 1 2.6 1 3 0"/></svg>
+          </div>
+        </div>
+        <p>SpaceX 的打法核心就一条：<b>回收复用</b>。传统火箭打一发扔一发，猎鹰 9 号的一级火箭能飞回来重复使用十几二十次，单次发射成本被硬生生打下来。如今它承包了全球大部分商业发射，还在为 NASA 往空间站送货送人；更大的星舰则瞄着月球和火星——整箭两级全部回收，目标是把去火星做成定期航班。</p>
+        <ul>
+          <li><b>猎鹰 9 号 / 猎鹰重型</b>：现役主力，发射次数与回收纪录都在它手里</li>
+          <li><b>星舰（Starship）</b>：史上最大的运载系统，2026 年 V3 试飞并实现发射塔回收上面级</li>
+          <li><b>星链（Starlink）</b>：顺带建成的卫星互联网，发射需求和现金流互相喂养</li>
+        </ul>
+        <div class="v-link">
+          <a href="https://www.spacex.com" target="_blank" rel="noopener">官方网站 spacex.com ↗</a>
+          <span class="hint">发射日程与任务页以官网为准</span>
+        </div>
+      </article>
+
+      <article class="venture">
+        <div class="v-top">
+          <div class="v-num">02</div>
+          <div>
+            <h3>载人飞船 · <span class="en">龙飞船 Dragon</span></h3>
+            <div class="v-sub">商业载人航天第一船</div>
+          </div>
+          <div class="v-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3ee6c4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.2 4.5 7 4.5 11l-4.5 4-4.5-4c0-4 1.5-7.8 4.5-11z"/><circle cx="12" cy="10" r="1.7"/><path d="M7.5 15.5 5 20M16.5 15.5 19 20"/></svg>
+          </div>
+        </div>
+        <p>龙飞船分货运和载人两版：货运版 2012 年就开始给空间站送货；载人版 2020 年首飞，是<b>第一个把宇航员送往国际空间站的商业载人飞船</b>。除了 NASA 的任务，它还执行过全平民轨道飞行，乘客名单里开始出现普通人。</p>
+        <ul>
+          <li><b>载人龙飞船</b>：最多乘 7 人，常态化往返空间站</li>
+          <li><b>货运龙飞船</b>：补给 + 实验样品返回，少数能把货物带回地球的飞船</li>
+        </ul>
+        <div class="v-link">
+          <a href="https://www.spacex.com" target="_blank" rel="noopener">官方网站 spacex.com ↗</a>
+        </div>
+      </article>
+
+      <article class="venture">
+        <div class="v-top">
+          <div class="v-num">03</div>
+          <div>
+            <h3>超级智能 · <span class="en">SpaceXSI / Grok</span></h3>
+            <div class="v-sub">由 xAI 更名而来 · 2026 年并入 SpaceX</div>
+          </div>
+          <div class="v-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8fd0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+        </div>
+        <p>2023 年创立的 xAI 在 2026 年并入 SpaceX、更名 <b>SpaceXSI</b>，旗舰产品是 Grok 系列：<b>Grok Chat</b> 对话问答、<b>Grok Bot</b> 智能体办事、<b>Grok Build</b> 编程做应用、<b>Grok Voice</b> 语音交互。它的算力底座是 Colossus 超算集群，而 SpaceX 的发射与星链业务，正在给这场 AI 竞赛提供弹药。</p>
+        <ul>
+          <li><b>产品线</b>：Chat / Bot / Build / Voice 四种形态，同一家族</li>
+          <li><b>定位</b>：以「理解宇宙」为口号的通用智能，深度整合 X 平台的实时信息</li>
+        </ul>
+        <div class="v-link">
+          <a href="https://spacexsi.com" target="_blank" rel="noopener">官方网站 spacexsi.com ↗</a>
+        </div>
+      </article>
+
+      <article class="venture">
+        <div class="v-top">
+          <div class="v-num">04</div>
+          <div>
+            <h3>脑接口 · <span class="en">Neuralink</span></h3>
+            <div class="v-sub">让大脑直接和电脑说话</div>
+          </div>
+          <div class="v-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffc233" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5A3.5 3.5 0 0 0 6 7c-1.8.6-3 2-3 3.9 0 1.2.6 2.2 1.5 2.9A4 4 0 0 0 7 20.5c1.7 0 2.5-1 2.5-2.5v-15z"/><path d="M14.5 3.5A3.5 3.5 0 0 1 18 7c1.8.6 3 2 3 3.9 0 1.2-.6 2.2-1.5 2.9A4 4 0 0 1 17 20.5c-1.7 0-2.5-1-2.5-2.5v-15z"/></svg>
+          </div>
+        </div>
+        <p>Neuralink 的 N1 植入物只有硬币大小，里面伸出比头发丝还细的电极线，由专门的手术机器人植入大脑运动皮层。它读取神经信号，让瘫痪患者<b>用意念就能移动光标、打字、玩游戏</b>。2024 年首位人类植入者出现，到 2026 年参与者已超过 30 人，适应症也在往视力恢复等方向扩展。</p>
+        <ul>
+          <li><b>N1 植入物</b>：无线充电、无线传输，植入后外观不可见</li>
+          <li><b>R1 手术机器人</b>：专为避开血管、精准植入细电极线而设计</li>
+        </ul>
+        <div class="v-link">
+          <a href="https://neuralink.com" target="_blank" rel="noopener">官方网站 neuralink.com ↗</a>
+          <span class="hint">临床试验招募信息以官网为准</span>
+        </div>
+      </article>
+
+      <article class="venture">
+        <div class="v-top">
+          <div class="v-num">05</div>
+          <div>
+            <h3>电动车与能源 · <span class="en">Tesla</span></h3>
+            <div class="v-sub">把电动车推向主流的那一家</div>
+          </div>
+          <div class="v-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffb59a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+          </div>
+        </div>
+        <p>Tesla 是他最广为人知的一块事业：Model 3 / Y 常年霸榜全球电动车销量，逼得整个汽车行业集体转电。它卖的不只是车——超充网络、家用与电网级储能、太阳能屋顶，再加上正在推进的自动驾驶和人形机器人 Optimus，本质上是一家「能源 + AI」公司。</p>
+        <ul>
+          <li><b>电动车</b>：Model S / 3 / X / Y 与 Cybertruck，全球多座超级工厂</li>
+          <li><b>能源</b>：Megapack 电网储能 + Powerwall 家用储能 + 太阳能</li>
+          <li><b>下一幕</b>：自动驾驶出租车与 Optimus 人形机器人</li>
+        </ul>
+        <div class="v-link">
+          <a href="https://www.tesla.com" target="_blank" rel="noopener">官方网站 tesla.com ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== 双卡片 ===== -->
+  <section class="block" id="about">
+    <div class="sec-head">
+      <div class="k">Mindset &amp; About</div>
+      <h2>他的做事方式 · 本站说明</h2>
+    </div>
+    <div class="dual">
+      <div class="big-card style-a">
+        <div class="k">HOW HE WORKS</div>
+        <h3>他的做事方式</h3>
+        <p>粉丝圈总结他的方法论，大致是这几条——不一定适合所有人，但解释了他为什么总能把「不可能」做成「晚了几年但做到了」：</p>
+        <ul>
+          <li><b>第一性原理</b>：不看行业惯例，把问题拆回物理和成本的底层重新算——火箭贵，那就从原材料价格开始自己造。</li>
+          <li><b>快速试错</b>：先飞起来再说，炸了就收集数据改下一版；星舰的爆炸在他眼里是学费，不是失败。</li>
+          <li><b>垂直整合</b>：发动机、芯片、软件，能自己做的绝不外包，成本和进度都攥在自己手里。</li>
+          <li><b>亲自下场</b>：产能地狱时睡在工厂地板上，关键岗位自己面试——把自己当成最大的瓶颈来消除。</li>
+          <li><b>多线互相供血</b>：星链养 SpaceX 的现金流，xAI 的 AI 反哺汽车和火箭，不同公司之间共享技术与人才。</li>
+        </ul>
+      </div>
+      <div class="big-card style-b" id="site-note">
+        <div class="k">ABOUT THIS SITE</div>
+        <h3>本站说明</h3>
+        <ul>
+          <li><b>非官方</b>：本站是粉丝自发维护的人物追踪站，<b>与 SpaceX、Tesla、Neuralink、SpaceXSI 等公司没有任何隶属、授权或合作关系</b>，页面观点不代表上述公司。</li>
+          <li><b>摘要 + 链接</b>：站内文字全部由站长用自己的话撰写，只做事实摘要与评论，不转载、不复制任何官网原文；想看原文，请点各模块里的官方链接。</li>
+          <li><b>照片授权</b>：照片墙只使用 Wikimedia Commons 上可验证开放授权的照片（CC BY / CC BY-SA / 公有领域），每张均注明拍摄者、授权类型与来源页。</li>
+          <li><b>不使用公司 Logo</b>：本站不使用上述公司的商标与 Logo，文中公司与产品名称仅用于指代说明。</li>
+          <li><b>发现错误</b>：时间线与数据难免有出入，一切以各公司官方公布为准。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-disclaimer">
+      <b>非官方声明：本站为非官方粉丝追踪站，与 SpaceX、Tesla、Neuralink 等公司无关</b>，亦与 SpaceXSI（原 xAI）等马斯克旗下其他公司无关。本站由粉丝个人维护，不隶属于任何公司，不获得任何公司授权或赞助。文中出现的公司与产品名称（SpaceX、Tesla、Neuralink、Grok、星舰、龙飞船等）仅用于事实指代与评论，相关商标归其各自权利方所有。本站文字均为自撰中文摘要，不复制官方原文；照片均为开放授权作品并逐张标注来源。
+      <p>查证与原文，请访问各公司官方网站 ↓</p>
+    </div>
+    <div class="foot-grid">
+      <div class="col">
+        <h4>官方链接 · 火箭与飞船</h4>
+        <a href="https://www.spacex.com" target="_blank" rel="noopener">SpaceX 官网 — spacex.com ↗</a>
+        <a href="https://www.spacex.com" target="_blank" rel="noopener">龙飞船 Dragon — spacex.com ↗</a>
+      </div>
+      <div class="col">
+        <h4>官方链接 · 智能与脑接口</h4>
+        <a href="https://spacexsi.com" target="_blank" rel="noopener">SpaceXSI / Grok — spacexsi.com ↗</a>
+        <a href="https://neuralink.com" target="_blank" rel="noopener">Neuralink 官网 — neuralink.com ↗</a>
+      </div>
+      <div class="col">
+        <h4>官方链接 · 电动车与能源</h4>
+        <a href="https://www.tesla.com" target="_blank" rel="noopener">Tesla 官网 — tesla.com ↗</a>
+      </div>
+      <div class="col">
+        <h4>本站 · SPACEXSIDRAGON.SI</h4>
+        <p>马斯克 · 人物与事业：照片墙、事迹时间线与五大事业追踪。与 spacexsidragon.com 分工不同——那边追动态新闻，这边讲人物与事业全貌。</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span class="mono">SPACEXSIDRAGON.SI · UNOFFICIAL FAN SITE</span>
+      <span>非官方粉丝站 · 与 SpaceX、Tesla、Neuralink 等公司无关 · 照片为开放授权作品，见照片墙标注</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
